@@ -226,6 +226,14 @@ dialog[open]{animation:pop .35s var(--ease)}
 .hero-photo img,.about-photo{
   -webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 38%,#000 72%,transparent 100%),linear-gradient(to bottom,#000 75%,transparent 99%),linear-gradient(to right,transparent 0,#000 15%,#000 85%,transparent 100%);
   mask-image:radial-gradient(ellipse 60% 70% at 50% 38%,#000 72%,transparent 100%),linear-gradient(to bottom,#000 75%,transparent 99%),linear-gradient(to right,transparent 0,#000 15%,#000 85%,transparent 100%)}
+/* portrait « personnage 3D » : profondeur par couches, il s'incline vers le curseur et avance vers l'écran */
+.hero-photo{transform-style:preserve-3d;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s var(--ease)}
+.hero-photo::before{content:"";position:absolute;left:50%;top:46%;width:86%;aspect-ratio:1;translate:-50% -50% -120px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,61,154,.5),rgba(255,214,10,.16) 60%,transparent);filter:blur(10px)}
+.hero-photo img{transform-origin:50% 100%;animation:advance 6s ease-in-out infinite}
+@keyframes advance{50%{transform:translateZ(70px) scale(1.035)}}
+.ghost{translate:-50% 0 -110px}
+.chip{translate:0 0 80px}
+.sticker{translate:0 0 120px}
 /* contact */
 .contact{background:var(--sun);color:var(--ink);text-align:left;position:relative;overflow:hidden}
 .contact .wrap{position:relative;z-index:1}
