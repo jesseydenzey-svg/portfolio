@@ -197,4 +197,16 @@ if (fine && !reduce) $$('.magnetic').forEach(b => {
   b.addEventListener('pointerleave', () => { b.style.transform = ''; });
 });
 
+/* ---------- Portrait « personnage » : s'incline vers le curseur ---------- */
+const hp = $('.hero-photo');
+if (hp && fine && !reduce) {
+  const hero = $('.hero');
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    hp.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 16 + 'deg');
+    hp.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 10 + 'deg');
+  });
+  hero.addEventListener('pointerleave', () => { hp.style.removeProperty('--ry'); hp.style.removeProperty('--rx'); });
+}
+
 applyLang();
