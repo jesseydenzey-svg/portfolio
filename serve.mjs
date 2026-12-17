@@ -9,4 +9,4 @@ http.createServer((req, res) => {
   const size = fs.statSync(f).size, type = types[path.extname(f)] || 'application/octet-stream', r = req.headers.range;
   if (r) { const [s, e] = r.replace('bytes=', '').split('-'); const a = +s, b = e ? +e : size - 1; res.writeHead(206, { 'Content-Type': type, 'Content-Range': `bytes ${a}-${b}/${size}`, 'Accept-Ranges': 'bytes', 'Content-Length': b - a + 1 }); fs.createReadStream(f, { start: a, end: b }).pipe(res); }
   else { res.writeHead(200, { 'Content-Type': type, 'Content-Length': size, 'Accept-Ranges': 'bytes' }); fs.createReadStream(f).pipe(res); }
-}).listen(4173, () => console.log('Portfolio : http://localhost:4173'));
+}).listen(+process.env.PORT || 4173, () => console.log('Portfolio : http://localhost:' + (process.env.PORT || 4173)));
