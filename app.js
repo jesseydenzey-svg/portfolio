@@ -25,9 +25,9 @@ const EN = {
   r2t: 'Phone first', r2p: 'My clients open links on a phone, often on a slow connection. I compress 3D textures, keep pages light and test at 390 px before desktop.',
   r3t: 'Secure by default', r3p: 'Access rules at database level (Supabase RLS), lockout after repeated sign-in failures, and signed payment webhooks checked by automated tests.',
   r4t: 'Ship small, ship often', r4p: 'Every push to GitHub deploys to Vercel. I work with AI agents (Claude Code) to move fast, but I review, test and decide.',
-  a_t: 'Who I am', a_p: 'I am 20 and live in Yaoundé. I build tools for the way people live here: tontines, WhatsApp, Mobile Money. I speak French, English and German (ECL B2 certificate).',
-  l_fr: 'Fluent', l_en: 'Fluent', l_de: 'B2 (ECL)', a_off: 'Off screen: chess, basketball, music.',
-  c_eyebrow: 'Contact', c_title: 'Got a project in mind? Let’s talk.', c_reply: 'I answer in French, English or German.', f_note: 'Static site, hosted on Vercel.'
+  a_t: 'Who I am', a_p: 'I am 20 and live in Yaoundé. I build tools for the way people live here: tontines, WhatsApp, Mobile Money. I speak French and English.',
+  l_fr: 'Fluent', l_en: 'Fluent', a_off: 'Off screen: chess, basketball, music.',
+  c_eyebrow: 'Contact', c_title: 'Got a project in mind? Let’s talk.', c_reply: 'I answer in French or English.', f_note: 'Static site, hosted on Vercel.'
 };
 
 const PROJECTS = [
