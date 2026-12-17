@@ -9,7 +9,7 @@ if (img) init();
 function init() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const q = new URLSearchParams(location.search);
-  const SHIRT = new T.Color('#' + (q.get('maillot') || '14141c')); // couleur du haut (?maillot=ff3d9a pour tester)
+  const OUTFIT = new T.Color('#' + (q.get('tenue') || '14141c')); // couleur haut + pantalon (?tenue=ff3d9a pour tester)
   const FREEZE = q.has('t') ? +q.get('t') : null;                  // ?t=1.5 fige l'animation (tests)
   const H = 1.8;                                                    // hauteur du personnage dans la scène
 
@@ -44,22 +44,23 @@ function init() {
     geo.applyMatrix4(new T.Matrix4().makeScale(s, s, s).premultiply(new T.Matrix4().makeTranslation(-(b.max.x + b.min.x) / 2 * s, -b.min.y * s, -(b.max.z + b.min.z) / 2 * s)));
     mesh.position.set(0, 0, 0); mesh.rotation.set(0, 0, 0); mesh.scale.set(1, 1, 1);
     recolor(mesh.material);
+    geo.setAttribute('oy', new T.BufferAttribute(Float32Array.from(geo.attributes.position.array.filter((_, i) => i % 3 === 1)), 1));
     setupLegs(geo);
     me.add(mesh); box.classList.add('has3d'); img.after(cv); start();
   });
 
-  // Recolore le haut du corps : zone (entre hanches et cou) ET pas de la peau
+  // Recolore la tenue : zone (au-dessus des chaussures, sous le cou) ET pas de la peau. oy = hauteur d'origine (les jambes bougent)
   function recolor(m) {
     m.onBeforeCompile = sh => {
-      sh.uniforms.uShirt = { value: SHIRT }; sh.uniforms.uH = { value: H };
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vY;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvY = position.y;');
+      sh.uniforms.uShirt = { value: OUTFIT }; sh.uniforms.uH = { value: H };
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float oy; varying float vY;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvY = oy;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vY; uniform vec3 uShirt; uniform float uH;')
         .replace('#include <map_fragment>', `#include <map_fragment>
         {
           vec3 c = diffuseColor.rgb;
           float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), sat = (mx - mn) / max(mx, .001);
-          float zone = smoothstep(.515 * uH, .545 * uH, vY) * (1. - smoothstep(.86 * uH, .9 * uH, vY));
+          float zone = smoothstep(.07 * uH, .10 * uH, vY) * (1. - smoothstep(.86 * uH, .9 * uH, vY));
           float skin = smoothstep(.02, .06, c.r - c.g) * step(c.b, c.g + .01) * (1. - smoothstep(.4, .52, mx)) * smoothstep(.15, .3, sat);
           float k = zone * (1. - skin);
           float shade = .55 + .6 * smoothstep(.2, .95, mx);
